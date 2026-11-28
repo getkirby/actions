@@ -276,7 +276,7 @@ And each repository:
   ```
 - **Updates:** everything else by hand, to versions that are at least a week old, security releases right away:
   ```sh
-  # other GitHub Actions, with --recursive in this repository
+  # other GitHub Actions
   npx actions-up --min-age 7
 
   # npm
@@ -289,6 +289,10 @@ And each repository:
   # cpx tools, with --update to apply
   cpx getkirby/actions outdated --min-age 7
   ```
+
+## Updates
+
+Dependabot updates the pinned actions and the npm packages of `test-project` once a month, to versions that are at least a week old. It can't see the other pins, so they are updated by hand before each release: the cpx tools in both `composer.json` files with `php bin/kirby-actions outdated --min-age 7 --update`, and the versions in the `run` commands and `tools` inputs (composer/semver, semver, cpx/cpx, composer-normalize).
 
 ## Tests
 
