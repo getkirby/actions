@@ -260,9 +260,23 @@ And each repository:
 - **Versions:** PHP and Node versions only in `composer.json` (`require.php`) and `package.json` (`engines.node`).
 - **Dependencies:** caret ranges with the locked versions as lower bound, so a release stays installable when a dependency gets a security advisory. CI tests the locked and the latest versions.
 - **Tools:** exact versions in the composer scripts, run through cpx, so every repository formats and analyzes alike. composer-normalize, which cpx can't run, is the exception. npm tools are pinned by the committed `package-lock.json`.
-- **Updates:** by hand, to versions that are at least a week old, security releases right away:
+- **getkirby/actions:** updated by Dependabot as soon as it is released, since the versions it pins are already a week old. Where development happens on another branch than the default one, `target-branch` names it:
+  ```yaml
+  version: 2
+
+  updates:
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+        interval: weekly
+      allow:
+        - dependency-name: getkirby/actions
+      commit-message:
+        prefix: chore
+  ```
+- **Updates:** everything else by hand, to versions that are at least a week old, security releases right away:
   ```sh
-  # GitHub Actions, with --recursive in this repository
+  # other GitHub Actions, with --recursive in this repository
   npx actions-up --min-age 7
 
   # npm
