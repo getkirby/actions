@@ -260,20 +260,20 @@ And each repository:
 - **Versions:** PHP and Node versions only in `composer.json` (`require.php`) and `package.json` (`engines.node`).
 - **Dependencies:** caret ranges with the locked versions as lower bound, so a release stays installable when a dependency gets a security advisory. CI tests the locked and the latest versions.
 - **Tools:** exact versions in the composer scripts, run through cpx, so every repository formats and analyzes alike. composer-normalize, which cpx can't run, is the exception. npm tools are pinned by the committed `package-lock.json`.
-- **Updates:** by hand, to versions that are at least two weeks old:
+- **Updates:** by hand, to versions that are at least a week old, security releases right away:
   ```sh
   # GitHub Actions, with --recursive in this repository
-  npx actions-up --min-age 14
+  npx actions-up --min-age 7
 
   # npm
-  npx npm-check-updates --interactive --cooldown 14
+  npx npm-check-updates --interactive --cooldown 7
 
   # Composer
-  composer outdated --direct --cooldown-period="14 days"
+  composer outdated --direct --cooldown-period="7 days"
   composer update && composer bump
 
   # cpx tools, with --update to apply
-  cpx getkirby/actions outdated --min-age 14
+  cpx getkirby/actions outdated --min-age 7
   ```
 
 ## Tests
