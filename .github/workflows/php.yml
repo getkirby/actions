@@ -190,7 +190,7 @@ jobs:
         uses: ./.git/getkirby-actions/php
         with:
           extensions: ${{ inputs.extensions }}
-          tools: ${{ inputs.composer-normalize && 'composer-normalize:2.54.0' || '' }}
+          tools: ${{ inputs.composer-normalize && 'composer-normalize:2.58.0' || '' }}
 
       - name: Check Composer
         if: ${{ !cancelled() && steps.php.outcome == 'success' && contains(fromJSON(needs.project.outputs.scripts), 'analyze:composer') }}

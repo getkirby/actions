@@ -17,7 +17,7 @@ runs:
       shell: bash
       run: |
         mkdir -p "$RUNNER_TEMP/semver"
-        composer require --working-dir="$RUNNER_TEMP/semver" --no-interaction --no-progress --quiet composer/semver:3.5.2
+        composer require --working-dir="$RUNNER_TEMP/semver" --no-interaction --no-progress --quiet composer/semver:3.6.0
 
     - name: Find the PHP versions
       id: versions

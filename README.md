@@ -166,7 +166,7 @@ Sets up PHP with cached extensions, [cpx](https://github.com/laravel/cpx) for th
 | `extensions`   |          | PHP extensions, e.g. `mbstring, gd`                                                                |
 | `ini`          |          | php.ini values                                                                                     |
 | `coverage`     | `none`   | `pcov` or `xdebug`                                                                                 |
-| `tools`        |          | Tools for [setup-php](https://github.com/shivammathur/setup-php), e.g. `composer-normalize:2.54.0` |
+| `tools`        |          | Tools for [setup-php](https://github.com/shivammathur/setup-php), e.g. `composer-normalize:2.58.0` |
 | `dependencies` | `locked` | `locked` (from `composer.lock`), `latest`, `lowest` or `none` (for a committed `vendor`)           |
 
 ### php-cs

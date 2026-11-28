@@ -6,7 +6,7 @@
 	"homepage": "https://github.com/getkirby/actions",
 	"require": {
 		"php": "^8.3",
-		"composer/semver": "^3.5.2"
+		"composer/semver": "^3.6.0"
 	},
 	"autoload": {
 		"psr-4": {

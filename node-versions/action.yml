@@ -20,7 +20,7 @@ runs:
     # runs on the runner's own Node, as it comes before the node action
     - name: Install semver
       shell: bash
-      run: npm install --prefix "$RUNNER_TEMP/semver" --no-audit --no-fund --silent semver@7.8.5
+      run: npm install --prefix "$RUNNER_TEMP/semver" --no-audit --no-fund --silent semver@7.8.6
 
     - name: Find the Node versions
       id: versions

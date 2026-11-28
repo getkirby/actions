@@ -310,7 +310,7 @@ jobs:
         with:
           version: "8.3"
           extensions: mbstring
-          tools: composer-normalize:2.54.0
+          tools: composer-normalize:2.58.0
 
       - name: Check Composer
         uses: ./composer
