@@ -108,9 +108,9 @@ The PHP actions that check the code each run one composer script of the project:
 		"composer validate --strict --no-check-version --no-check-all",
 		"cpx icanhazstring/composer-unused:0.9.9 --no-progress"
 	],
-	"analyze:psalm": "cpx vimeo/psalm:6.21.2",
-	"fix": "cpx getkirby/php-cs:0.2.2 fix",
-	"test": "cpx phpunit/phpunit:12.5.45"
+	"analyze:psalm": "cpx vimeo/psalm:7.38.0",
+	"fix": "cpx getkirby/php-cs:0.3.0 fix",
+	"test": "cpx phpunit/phpunit:12.5.48"
 }
 ```
 
