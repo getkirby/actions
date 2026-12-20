@@ -44,7 +44,7 @@ runs:
     - name: Setup PHP cache environment
       id: extensions
       if: inputs.extensions != ''
-      uses: shivammathur/cache-extensions@0769e8b0c165c62888174c0fe66557ca1616ae45 # 1.15.12
+      uses: shivammathur/cache-extensions@566a4203069e7a8ec65272359982486cf59ce81c # 1.15.13
       with:
         php-version: ${{ steps.php.outputs.version }}
         extensions: ${{ inputs.extensions }}
