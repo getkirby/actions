@@ -19,6 +19,10 @@ on:
         description: Check that composer.json is normalized, with composer-normalize
         type: boolean
         default: false
+      coverage-shards:
+        description: Splits the coverage run into this many jobs, with the `--shard` option of ParaTest
+        type: number
+        default: 1
       env:
         description: Environment variables for the tests, as KEY=value lines
         type: string
@@ -100,24 +104,31 @@ jobs:
         uses: ./.git/getkirby-actions/php-versions
 
       # the locked versions are the lower bound of the dependencies,
-      # so a job with the latest ones tests their upper end
+      # so a job with the latest ones tests their upper end; the job
+      # with the coverage can be split into shards
       - name: Build the test matrix
         id: matrix
         env:
           VERSIONS: ${{ steps.versions.outputs.versions }}
           LOWEST: ${{ steps.versions.outputs.lowest }}
+          SHARDS: ${{ secrets.CODECOV_TOKEN != '' && inputs.coverage-shards || 1 }}
         run: |
           locked=$([ -f composer.lock ] && echo true || echo false)
           echo "matrix=$(jq --compact-output --null-input \
-            --argjson versions "$VERSIONS" --arg lowest "$LOWEST" --argjson locked "$locked" \
-            '{php: $versions, dependencies: ["locked"], include: (if $locked then [{php: $lowest, dependencies: "latest"}] else [] end)}')" >> "$GITHUB_OUTPUT"
+            --argjson versions "$VERSIONS" --arg lowest "$LOWEST" --argjson locked "$locked" --argjson shards "$SHARDS" \
+            '[$versions[] | {php: ., dependencies: "locked"}]
+            + if $locked then [{php: $lowest, dependencies: "latest"}] else [] end
+            | map(if $shards > 1 and .php == $lowest and .dependencies == "locked"
+                then range(1; $shards + 1) as $i | . + {shard: "\($i)/\($shards)"}
+                else . end)
+            | {include: .}')" >> "$GITHUB_OUTPUT"
 
       - name: Find the composer scripts
         id: scripts
         run: echo "scripts=$(jq --compact-output '.scripts // {} | keys' composer.json)" >> "$GITHUB_OUTPUT"
 
   tests:
-    name: PHP ${{ matrix.php }}${{ matrix.dependencies == 'latest' && ' (latest dependencies)' || '' }}
+    name: PHP ${{ matrix.php }}${{ matrix.dependencies == 'latest' && ' (latest dependencies)' || '' }}${{ matrix.shard && format(' (shard {0})', matrix.shard) || '' }}
     needs: project
     if: contains(fromJSON(needs.project.outputs.scripts), 'test')
 
@@ -169,6 +180,7 @@ jobs:
         uses: ./.git/getkirby-actions/phpunit
         with:
           args: ${{ inputs.phpunit-args }}
+          shard: ${{ matrix.shard }}
           codecov-token: ${{ secrets.CODECOV_TOKEN }}
           codecov-flags: ${{ inputs.codecov-flags }}
 

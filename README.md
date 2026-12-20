@@ -48,6 +48,7 @@ Tests with the phpunit action on every PHP version that `composer.json` allows, 
 | `apt`                |         | System packages for the tests, e.g. `imagemagick locales-all`                                              |
 | `codecov-flags`      |         | Codecov flags, e.g. `backend`                                                                              |
 | `composer-normalize` | `false` | Check that `composer.json` is normalized, with composer-normalize                                          |
+| `coverage-shards`    | `1`     | Splits the coverage run into this many jobs, with the `--shard` option of ParaTest                         |
 | `env`                |         | Environment variables for the tests, as `KEY=value` lines                                                  |
 | `extensions`         |         | PHP extensions, e.g. `mbstring, gd`                                                                        |
 | `ini`                |         | php.ini values for the tests, e.g. `apc.enable_cli=1`                                                      |
@@ -190,11 +191,12 @@ Finds the PHP versions that `composer.json` allows, with the runner's own PHP, s
 
 Checks the Composer platform requirements and runs `test`, with the PHPUnit results cached in `.phpunit.cache`. With a coverage driver (`coverage: pcov` on the php action), the tests write a Clover report, which is uploaded to Codecov if a token is given.
 
-| Input           | Default | Purpose                                             |
-| --------------- | ------- | --------------------------------------------------- |
-| `args`          |         | Arguments for the test script, e.g. `--processes 4` |
-| `codecov-token` |         | Codecov token, e.g. `${{ secrets.CODECOV_TOKEN }}`  |
-| `codecov-flags` |         | Codecov flags, e.g. `backend`                       |
+| Input           | Default | Purpose                                                                         |
+| --------------- | ------- | ------------------------------------------------------------------------------- |
+| `args`          |         | Arguments for the test script, e.g. `--processes 4`                             |
+| `shard`         |         | The part of the tests to run, e.g. `1/2`, with the `--shard` option of ParaTest |
+| `codecov-token` |         | Codecov token, e.g. `${{ secrets.CODECOV_TOKEN }}`                              |
+| `codecov-flags` |         | Codecov flags, e.g. `backend`                                                   |
 
 ### psalm
 
