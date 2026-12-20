@@ -3,16 +3,16 @@ description: Finds the PHP versions that composer.json allows
 
 outputs:
   versions:
-    description: The PHP versions as JSON list, e.g. ["8.3","8.4"], for a matrix
+    description: The PHP versions as JSON list, e.g. ["8.3","8.4"]
     value: ${{ steps.versions.outputs.versions }}
   lowest:
-    description: The lowest of the PHP versions
+    description: The lowest PHP version
     value: ${{ steps.versions.outputs.lowest }}
 
 runs:
   using: composite
   steps:
-    # runs on the runner's own PHP, as it comes before the php action
+    # on the runner's own PHP, before the php action
     - name: Install composer/semver
       shell: bash
       run: |

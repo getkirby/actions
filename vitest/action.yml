@@ -21,7 +21,7 @@ runs:
       working-directory: ${{ inputs.working-directory }}
       run: echo "installed=$([ -d node_modules/@vitest/coverage-v8 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
-    # $COVERAGE is unquoted, as it holds several arguments
+    # unquoted, as it holds several arguments
     - name: Run Vitest tests
       shell: bash
       working-directory: ${{ inputs.working-directory }}
@@ -29,8 +29,7 @@ runs:
         COVERAGE: ${{ steps.coverage.outputs.installed == 'true' && format('--coverage.enabled --coverage.reporter=text-summary --coverage.reporter=clover --coverage.reportsDirectory={0}/coverage', runner.temp) || '' }}
       run: npm run test -- $COVERAGE
 
-    # Codecov finds the commit of a pull request through the parents
-    # of its merge commit, so the checkout needs `fetch-depth: 2`
+    # pull requests need a checkout with `fetch-depth: 2`
     - name: Upload coverage results to Codecov
       if: steps.coverage.outputs.installed == 'true' && inputs.codecov-token != ''
       uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1

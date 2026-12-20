@@ -18,7 +18,7 @@ inputs:
     description: Tools for shivammathur/setup-php, e.g. "composer-normalize:2.59.0"
     default: ""
   dependencies:
-    description: How to install the Composer dependencies (locked, latest, lowest or none)
+    description: Composer dependencies (locked, latest, lowest or none)
     default: locked
 
 runs:
@@ -84,13 +84,12 @@ runs:
       shell: bash
       run: composer global require --no-interaction --no-progress cpx/cpx:2.1.0
 
-    # created upfront, so that saving the cache doesn't warn
-    # when none of the composer scripts ran a tool through cpx
+    # so saving the cache doesn't warn when no script used cpx
     - name: Ensure that the cpx tools dir exists
       shell: bash
       run: mkdir -p ~/.cpx
 
-    # the composer scripts pin the tool versions, so composer.json keys the cache
+    # keyed by composer.json, whose scripts pin the tool versions
     - name: Cache cpx tools
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
@@ -112,8 +111,8 @@ runs:
         key: composer-${{ runner.os }}-php${{ steps.php.outputs.version }}-${{ inputs.dependencies }}-${{ hashFiles('composer.json', 'composer.lock') }}
         restore-keys: composer-${{ runner.os }}-php${{ steps.php.outputs.version }}-
 
-    # an update skips the scripts, as post-update hooks
-    # tend to maintain the repository, e.g. download files
+    # updates skip the scripts, as post-update hooks tend to
+    # maintain the repository, e.g. download files
     - name: Install Composer dependencies
       if: inputs.dependencies != 'none'
       shell: bash

@@ -1,8 +1,7 @@
 version: 2
 
 updates:
-  # every repository that uses these actions picks up
-  # the bumped versions with its next update of them
+  # users get the new pins with their next update of the actions
   - package-ecosystem: github-actions
     directories:
       - /

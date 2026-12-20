@@ -6,10 +6,10 @@ inputs:
     description: Arguments for the test script, e.g. "--processes 4"
     default: ""
   shard:
-    description: The part of the tests to run, e.g. "1/2", with the `--shard` option of ParaTest
+    description: Only run this ParaTest shard, e.g. "1/2"
     default: ""
   codecov-token:
-    description: Codecov token, uploads the coverage if the php action set up a coverage driver
+    description: Codecov token, uploads the coverage if there is a coverage driver
     default: ""
   codecov-flags:
     description: Codecov flags, e.g. "backend"
@@ -29,8 +29,7 @@ runs:
       shell: bash
       run: composer check-platform-reqs
 
-    # created upfront, so that saving the cache doesn't warn
-    # when the PHPUnit configuration has no cache directory
+    # so saving the cache doesn't warn without a PHPUnit cache dir
     - name: Ensure that the PHPUnit cache dir exists
       shell: bash
       run: mkdir -p .phpunit.cache
@@ -42,7 +41,7 @@ runs:
         key: phpunit-${{ runner.os }}-php${{ steps.php.outputs.version }}-${{ hashFiles('composer.json', 'composer.lock') }}${{ inputs.shard && format('-shard-{0}', inputs.shard) || '' }}
         restore-keys: phpunit-${{ runner.os }}-php${{ steps.php.outputs.version }}-
 
-    # $ARGS, $COVERAGE and $SHARD are unquoted, as each holds several arguments
+    # unquoted, as each holds several arguments
     - name: Run PHPUnit tests
       shell: bash
       env:
@@ -51,8 +50,7 @@ runs:
         SHARD: ${{ inputs.shard && format('--shard={0} --shard-test-distribution=round-robin', inputs.shard) || '' }}
       run: composer run test -- $ARGS $COVERAGE $SHARD
 
-    # Codecov finds the commit of a pull request through the parents
-    # of its merge commit, so the checkout needs `fetch-depth: 2`
+    # pull requests need a checkout with `fetch-depth: 2`
     - name: Upload coverage results to Codecov
       if: steps.php.outputs.coverage == 'true' && inputs.codecov-token != ''
       uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1

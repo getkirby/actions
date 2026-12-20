@@ -35,7 +35,7 @@ runs:
         node-version: ${{ steps.node.outputs.version }}
         package-manager-cache: false
 
-    # node_modules itself is cached, so that a cache hit skips `npm ci`
+    # caches node_modules itself, so a hit skips `npm ci`
     - name: Cache node_modules
       id: node-modules
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

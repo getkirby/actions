@@ -1,7 +1,7 @@
 name: Node
 
-# Lints, checks the code style and types, tests and builds the JavaScript
-# of a project; each step only runs if the project has its npm script
+# Lints, checks code style and types, tests and builds;
+# steps without their npm script are skipped
 
 on:
   workflow_call:
@@ -11,7 +11,7 @@ on:
         type: string
         default: ""
       upstream:
-        description: Only run in this original repository and in forks outside its owner, e.g. "getkirby/kirby"
+        description: Only run in this repository and in forks outside its owner, e.g. "getkirby/kirby"
         type: string
         default: ""
       working-directory:
@@ -20,14 +20,13 @@ on:
         default: "."
     secrets:
       CODECOV_TOKEN:
-        description: Uploads the test coverage to Codecov
+        description: Uploads the coverage to Codecov
         required: false
 
 jobs:
   node:
     name: Node
-    # with an upstream given, not in other repositories of its owner,
-    # like private copies, but still in forks outside it and manual runs
+    # with an upstream, skips its owner's other repositories, e.g. private copies
     if: >-
       inputs.upstream == '' ||
       inputs.upstream == github.repository ||
@@ -41,16 +40,14 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
 
     steps:
-      # the settings of the checkout action, which can't be
-      # used before the actions themselves are checked out
+      # the checkout action's settings, as the actions aren't checked out yet
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
           persist-credentials: false
 
-      # the actions from the same commit as this workflow,
-      # inside .git, where the project's tools don't look
+      # the actions at this workflow's commit, in .git where tools don't look
       - name: Checkout getkirby/actions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

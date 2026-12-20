@@ -8,16 +8,16 @@ inputs:
 
 outputs:
   versions:
-    description: The Node versions as JSON list, e.g. ["22","24"], for a matrix
+    description: The Node versions as JSON list, e.g. ["22","24"]
     value: ${{ steps.versions.outputs.versions }}
   lowest:
-    description: The lowest of the Node versions
+    description: The lowest Node version
     value: ${{ steps.versions.outputs.lowest }}
 
 runs:
   using: composite
   steps:
-    # runs on the runner's own Node, as it comes before the node action
+    # on the runner's own Node, before the node action
     - name: Install semver
       shell: bash
       run: npm install --prefix "$RUNNER_TEMP/semver" --no-audit --no-fund --silent semver@7.8.6

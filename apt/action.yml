@@ -9,8 +9,8 @@ inputs:
 runs:
   using: composite
   steps:
-    # the runner's apt mirror often takes minutes to serve packages,
-    # so they are cached by the exact versions apt resolves for them
+    # the runner's apt mirror is slow, so the packages are
+    # cached by the exact versions that apt resolves
     - name: Resolve the packages
       id: resolve
       shell: bash

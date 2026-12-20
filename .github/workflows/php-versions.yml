@@ -1,7 +1,6 @@
 name: PHP versions
 
-# Finds the PHP versions that composer.json allows, as a job
-# that a matrix and the jobs needing the lowest version wait for
+# The php-versions action as a job, e.g. for a matrix
 
 on:
   workflow_call:
@@ -10,7 +9,7 @@ on:
         description: The PHP versions as JSON list, e.g. ["8.3","8.4"]
         value: ${{ jobs.versions.outputs.versions }}
       lowest:
-        description: The lowest of the PHP versions
+        description: The lowest PHP version
         value: ${{ jobs.versions.outputs.lowest }}
 
 jobs:
@@ -29,8 +28,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # the actions from the same commit as this workflow,
-      # inside .git, where the project's tools don't look
+      # the actions at this workflow's commit, in .git where tools don't look
       - name: Checkout getkirby/actions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

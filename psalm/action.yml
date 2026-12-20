@@ -14,15 +14,15 @@ runs:
       shell: bash
       run: echo "version=$(php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;')" >> "$GITHUB_OUTPUT"
 
-    # keyed on the Psalm version in composer.json and without fallback keys,
-    # as Psalm keeps a full cache per version and never prunes old ones
+    # no restore keys, as Psalm keeps a full cache
+    # per version and never prunes old ones
     - name: Cache Psalm analysis data
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/psalm
         key: psalm-${{ runner.os }}-php${{ steps.php.outputs.version }}-${{ hashFiles('composer.json', 'composer.lock') }}
 
-    # Psalm takes the PHP version to analyze for from composer.json
+    # Psalm reads the target PHP version from composer.json
     - name: Statically analyze using Psalm
       id: psalm
       shell: bash

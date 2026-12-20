@@ -13,8 +13,7 @@ runs:
       shell: bash
       run: composer run analyze:composer
 
-    # composer-normalize has no binary that cpx could run,
-    # so it comes from the `tools` input of the php action
+    # cpx can't run composer-normalize, so the php action's `tools` installs it
     - name: Ensure that composer.json is normalized
       if: ${{ !cancelled() && steps.normalize.outputs.installed == 'true' }}
       shell: bash

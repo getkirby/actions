@@ -55,8 +55,8 @@ jobs:
       - name: Check the packages
         run: figlet Kirby
 
-  # GitHub downloads the actions as the archive of the repository,
-  # which .gitattributes must leave them and lib/ in
+  # GitHub downloads the actions as the repository archive,
+  # so .gitattributes must keep them and lib/ in it
   archive:
     name: archive
 

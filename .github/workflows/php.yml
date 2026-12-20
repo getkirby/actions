@@ -1,14 +1,14 @@
 name: PHP
 
-# Tests on every PHP version that composer.json allows, and with a composer.lock
-# once more with the latest dependencies, and analyzes on the lowest PHP version;
-# each step only runs if the project has its composer script
+# Tests on every PHP version that composer.json allows (with a composer.lock,
+# once more with the latest dependencies) and analyzes on the lowest;
+# steps without their composer script are skipped
 
 on:
   workflow_call:
     inputs:
       apt:
-        description: System packages for the tests, e.g. "imagemagick locales-all"
+        description: System packages, e.g. "imagemagick locales-all"
         type: string
         default: ""
       codecov-flags:
@@ -16,15 +16,15 @@ on:
         type: string
         default: ""
       composer-normalize:
-        description: Check that composer.json is normalized, with composer-normalize
+        description: Check that composer.json is normalized
         type: boolean
         default: false
       coverage-shards:
-        description: Splits the coverage run into this many jobs, with the `--shard` option of ParaTest
+        description: Split the coverage run into this many ParaTest shards
         type: number
         default: 1
       env:
-        description: Environment variables for the tests, as KEY=value lines
+        description: Environment variables, as KEY=value lines
         type: string
         default: ""
       extensions:
@@ -32,7 +32,7 @@ on:
         type: string
         default: ""
       ini:
-        description: php.ini values for the tests, e.g. "apc.enable_cli=1"
+        description: php.ini values, e.g. "apc.enable_cli=1"
         type: string
         default: ""
       phpunit-args:
@@ -40,31 +40,30 @@ on:
         type: string
         default: ""
       sarif:
-        description: "Upload the Psalm results to GitHub code scanning (the calling job needs `security-events: write`)"
+        description: "Upload the Psalm results to code scanning (needs `security-events: write`)"
         type: boolean
         default: false
       services:
-        description: Services for the tests, "redis" and/or "memcached"
+        description: Services, "redis" and/or "memcached"
         type: string
         default: ""
       suggestions:
-        description: "Post the PHP-CS-Fixer fixes as suggestions on pull requests (the calling job needs `pull-requests: write`)"
+        description: "Post code style fixes as pull request suggestions (needs `pull-requests: write`)"
         type: boolean
         default: false
       upstream:
-        description: Only run in this original repository and in forks outside its owner, e.g. "getkirby/kirby"
+        description: Only run in this repository and in forks outside its owner, e.g. "getkirby/kirby"
         type: string
         default: ""
     secrets:
       CODECOV_TOKEN:
-        description: Uploads the test coverage to Codecov
+        description: Uploads the coverage to Codecov
         required: false
 
 jobs:
   project:
     name: Read composer.json
-    # with an upstream given, not in other repositories of its owner,
-    # like private copies, but still in forks outside it and manual runs
+    # with an upstream, skips its owner's other repositories, e.g. private copies
     if: >-
       inputs.upstream == '' ||
       inputs.upstream == github.repository ||
@@ -79,8 +78,7 @@ jobs:
       scripts: ${{ steps.scripts.outputs.scripts }}
 
     steps:
-      # the settings of the checkout action, which can't be
-      # used before the actions themselves are checked out
+      # the checkout action's settings, as the actions aren't checked out yet
       - &checkout
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -88,8 +86,7 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
-      # the actions from the same commit as this workflow,
-      # inside .git, where the project's tools don't look
+      # the actions at this workflow's commit, in .git where tools don't look
       - &actions
         name: Checkout getkirby/actions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -103,9 +100,8 @@ jobs:
         id: versions
         uses: ./.git/getkirby-actions/php-versions
 
-      # the locked versions are the lower bound of the dependencies,
-      # so a job with the latest ones tests their upper end; the job
-      # with the coverage can be split into shards
+      # locked dependencies test the lower bound, latest ones the upper;
+      # the coverage job can be split into shards
       - name: Build the test matrix
         id: matrix
         env:
@@ -173,7 +169,7 @@ jobs:
           extensions: ${{ inputs.extensions }}
           ini: ${{ inputs.ini }}
           dependencies: ${{ matrix.dependencies }}
-          # with a Codecov token, coverage once: on the lowest PHP version with the locked dependencies
+          # coverage once, on the lowest PHP version with locked dependencies
           coverage: ${{ secrets.CODECOV_TOKEN != '' && matrix.php == needs.project.outputs.lowest && matrix.dependencies == 'locked' && 'pcov' || 'none' }}
 
       - name: Run PHP unit tests
@@ -184,8 +180,7 @@ jobs:
           codecov-token: ${{ secrets.CODECOV_TOKEN }}
           codecov-flags: ${{ inputs.codecov-flags }}
 
-  # on the php action's default, the lowest PHP version, as Psalm
-  # checks the built-in functions against the PHP that runs it
+  # on the lowest PHP version, as Psalm checks built-in functions against it
   analysis:
     name: Analysis
     needs: project

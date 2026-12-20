@@ -1,20 +1,19 @@
 name: Checkout
-description: Checks out the repository with its last two commits and without keeping the token
+description: Checks out the last two commits without keeping the token
 
 inputs:
   ref:
-    description: Branch, tag or commit, defaults to the one that triggered the workflow
+    description: Branch, tag or commit, defaults to the triggering one
     default: ""
   persist-credentials:
-    description: Keep the token in the git config, for jobs that push
+    description: Keep the token, for jobs that push
     default: "false"
 
 runs:
   using: composite
   steps:
-    # Codecov finds the commit of a pull request through the parents of its
-    # merge commit, hence the depth; persisted credentials would leave the
-    # token in .git/config for every later step
+    # Codecov needs the merge commit's parents for pull requests;
+    # persisted credentials would leave the token in .git/config
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
