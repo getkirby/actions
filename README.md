@@ -109,7 +109,7 @@ The PHP actions each run one composer script:
 		"cpx icanhazstring/composer-unused:0.9.9 --no-progress"
 	],
 	"analyze:psalm": "cpx vimeo/psalm:7.38.0",
-	"fix": "cpx getkirby/php-cs:0.3.0 fix",
+	"fix": "cpx getkirby/php-cs:0.4.0 fix",
 	"test": "cpx phpunit/phpunit:12.5.48"
 }
 ```
