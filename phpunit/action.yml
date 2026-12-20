@@ -41,13 +41,14 @@ runs:
         key: phpunit-${{ runner.os }}-php${{ steps.php.outputs.version }}-${{ hashFiles('composer.json', 'composer.lock') }}${{ inputs.shard && format('-shard-{0}', inputs.shard) || '' }}
         restore-keys: phpunit-${{ runner.os }}-php${{ steps.php.outputs.version }}-
 
-    # unquoted, as each holds several arguments
+    # unquoted, as each holds several arguments or none
     - name: Run PHPUnit tests
       shell: bash
       env:
         ARGS: ${{ inputs.args }}
         COVERAGE: ${{ steps.php.outputs.coverage == 'true' && format('--coverage-clover {0}/clover.xml', runner.temp) || '' }}
-        SHARD: ${{ inputs.shard && format('--shard={0} --shard-test-distribution=round-robin', inputs.shard) || '' }}
+        # not round-robin, which runs every test before ParaTest 7.22.1
+        SHARD: ${{ inputs.shard && format('--shard={0}', inputs.shard) || '' }}
       run: composer run test -- $ARGS $COVERAGE $SHARD
 
     # pull requests need a checkout with `fetch-depth: 2`
